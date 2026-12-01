@@ -1,0 +1,4 @@
+import {init,db,client,passwordHash} from './db.js';
+import {createInterface} from 'node:readline/promises';
+const rl=createInterface({input:process.stdin,output:process.stdout});
+try{await init();if(await db.collection('usuarios').countDocuments())throw Error('Inicialização já realizada');const username=(await rl.question('Usuário administrador: ')).trim().toLowerCase();const password=process.env.BOOTSTRAP_PASSWORD;if(!/^[a-z0-9._-]{3,40}$/.test(username)||!password||password.length<14)throw Error('Usuário inválido ou BOOTSTRAP_PASSWORD com menos de 14 caracteres');await db.collection('usuarios').insertOne({username,name:'Administrador TI',role:'admin',sectors:[],active:true,passwordHash:passwordHash(password),createdAt:new Date()});console.log('Administrador criado. Configure 2FA no primeiro acesso.');}finally{rl.close();await client.close();}

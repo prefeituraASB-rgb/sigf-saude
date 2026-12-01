@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sigf-saude
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: DB_NAME
+        value: sigf_saude_teste
+      - key: APP_ORIGIN
+        sync: false
+      - key: TOTP_KEY
+        sync: false
