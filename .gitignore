@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env*
+!.env.example
+*.log
+backups/
+exports/
+uploads/
+*.pem
+*.key
+.DS_Store
+Thumbs.db
