@@ -1,0 +1,7 @@
+SIGF Saúde 0.2.0 — atualização dos seis arquivos existentes.
+Faça backup do código e do banco antes da publicação. Não execute bootstrap novamente.
+Substitua server.js, db.js, package.json e public/app.js, public/index.html, public/style.css no mesmo commit. Preserve bootstrap.js e as variáveis Render. DB_NAME=sigf_saude deve estar definido.
+Contas administrativas não podem ser editadas, criadas ou recuperadas pela interface nesta versão. Recuperação de outros usuários exige senha administrativa e justificativa. Permissão individual disponível: leitura da auditoria; permissões financeiras ainda não implementadas.
+Teste /health, login e 2FA, criação de setor, usuário de consulta, edição, desativação, recuperação e auditoria. Não use dados financeiros reais antes da homologação e rotação segura das credenciais expostas. A troca da chave TOTP exige migração ou novo cadastro dos autenticadores.
+Rollback: reverta o commit no GitHub; novos campos e coleção setores são aditivos. Alterações de usuários feitas durante testes não são revertidas pelo rollback do código.
+Validação realizada: sintaxe Node.js. Sem teste integrado com MongoDB/Render.
