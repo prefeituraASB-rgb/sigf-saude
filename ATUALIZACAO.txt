@@ -1,7 +1,6 @@
-SIGF Saúde 0.2.0 — atualização dos seis arquivos existentes.
-Faça backup do código e do banco antes da publicação. Não execute bootstrap novamente.
-Substitua server.js, db.js, package.json e public/app.js, public/index.html, public/style.css no mesmo commit. Preserve bootstrap.js e as variáveis Render. DB_NAME=sigf_saude deve estar definido.
-Contas administrativas não podem ser editadas, criadas ou recuperadas pela interface nesta versão. Recuperação de outros usuários exige senha administrativa e justificativa. Permissão individual disponível: leitura da auditoria; permissões financeiras ainda não implementadas.
-Teste /health, login e 2FA, criação de setor, usuário de consulta, edição, desativação, recuperação e auditoria. Não use dados financeiros reais antes da homologação e rotação segura das credenciais expostas. A troca da chave TOTP exige migração ou novo cadastro dos autenticadores.
-Rollback: reverta o commit no GitHub; novos campos e coleção setores são aditivos. Alterações de usuários feitas durante testes não são revertidas pelo rollback do código.
-Validação realizada: sintaxe Node.js. Sem teste integrado com MongoDB/Render.
+SIGF Saúde 0.3.0 — versão de desenvolvimento
+Faça backup do código e banco antes do commit. Preserve bootstrap.js e variáveis Render.
+Envie server.js, budget.js (novo), db.js, package.json e pasta public inteira. Não execute bootstrap.
+Admin TI consulta orçamento e concede permissões individuais a usuário não administrativo. Crie usuário financeiro autorizado, edite suas permissões e configure 2FA. Não use dados fictícios no banco real.
+Importação: CSV UTF-8 separado por ponto e vírgula, exportado do Excel; não aceita XLSX diretamente. Modelo vazio na interface. Códigos como texto. Valores sem separador de milhar. Lote atômico com transação MongoDB; requer replica set (Atlas). Não sobrescreve registros existentes. Alterações exigem ato e justificativa. Não representa saldo livre, empenhos e reservas ainda não integrados. Não há importação automática das 53 fichas nem alertas de comprometimento nesta versão.
+Validação: sintaxe Node.js; integração Atlas/Render e permissões ainda precisam ser testadas. Renove credenciais expostas antes do uso oficial, com procedimento de migração/reset do 2FA.

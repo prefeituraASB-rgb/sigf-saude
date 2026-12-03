@@ -1,0 +1,19 @@
+import {ObjectId} from 'mongodb';
+import {db,client} from './db.js';
+export const budgetPermissions=['orcamento_visualizar','orcamento_cadastrar','orcamento_alterar'];
+const col=db.collection('dotacoes');
+const error=(message,status=400)=>Object.assign(new Error(message),{status});
+export async function initBudget(){await col.createIndex({exercise:1,ficha:1,aplicacao:1},{unique:true});}
+export function cents(v){if(typeof v!=='string'||!/^\d{1,10}(?:[.,]\d{1,2})?$/.test(v))throw error('Valor inválido: use 1234,56 sem separador de milhar');const [a,b='']=v.replace(',','.').split('.');return Number(a)*100+Number(b.padEnd(2,'0'));}
+const str=(v,max,pattern)=>{if(typeof v!=='string'||!v.trim()||v.trim().length>max||(pattern&&!pattern.test(v.trim())))throw error('Campo obrigatório ou código inválido');return v.trim();};
+export function normalize(r){return {exercise:2027,ficha:str(r.ficha,4,/^\d{4}$/),aplicacao:str(r.aplicacao,12,/^\d{2}\.\d{3}\.\d{4}$/),classificacao:str(r.classificacao,20,/^\d\.\d\.\d{2}\.\d{2}\.\d{2}$/),especificacao:str(r.especificacao,200),unidade:str(r.unidade,100),acao:str(r.acao,120),inicial:cents(r.valor),suplementado:0,anulado:0,atualizado:cents(r.valor),alteracoes:[]};}
+export function registerBudget(app,auth,full){
+ const read=(req,res,next)=>['admin','gestor','financeiro','controle','executivo'].includes(req.user.role)||req.user.permissions?.includes('orcamento_visualizar')||req.user.permissions?.some(p=>budgetPermissions.slice(1).includes(p))?next():res.status(403).json({error:'Sem permissão orçamentária'});
+ const write=p=>(req,res,next)=>req.user.role!=='admin'&&req.session.verified&&req.user.permissions?.includes(p)?next():res.status(403).json({error:'Autorização individual e 2FA necessários'});
+ const wrap=fn=>async(req,res)=>{try{await fn(req,res);}catch(e){if(e.status)return res.status(e.status).json({error:e.message});if(e.code===11000)return res.status(409).json({error:'Ficha e aplicação já cadastradas'});throw e;}};
+ const tx=async fn=>{const s=client.startSession();try{return await s.withTransaction(()=>fn(s));}finally{await s.endSession();}};
+ const log=(req,action,session)=>db.collection('auditoria').insertOne({userId:req.user._id,action,date:new Date()},{session});
+ app.get('/api/budget',auth,full,read,wrap(async(req,res)=>res.json(await col.find({exercise:2027}).sort({ficha:1,aplicacao:1}).toArray())));
+ app.post('/api/budget/import',auth,full,write('orcamento_cadastrar'),wrap(async(req,res)=>{const rows=req.body.rows;if(!Array.isArray(rows)||!rows.length||rows.length>250)throw error('Envie de 1 a 250 linhas');const docs=rows.map(normalize);const keys=docs.map(d=>d.ficha+'/'+d.aplicacao);if(new Set(keys).size!==keys.length)throw error('Duplicidade no lote');await tx(async session=>{await col.insertMany(docs.map(d=>({...d,createdAt:new Date(),createdBy:req.user._id})),{session});await log(req,'orcamento_cadastro:'+keys.join(','),session);});res.status(201).json({ok:true,count:docs.length});}));
+ app.post('/api/budget/:id/adjust',auth,full,write('orcamento_alterar'),wrap(async(req,res)=>{if(!/^[a-f0-9]{24}$/i.test(req.params.id))throw error('Identificador inválido');const {tipo,valor,ato,justificativa}=req.body;if(!['suplementacao','anulacao'].includes(tipo))throw error('Tipo inválido');const amount=cents(valor);if(!amount)throw error('Valor deve ser positivo');const entry={tipo,valor:amount,ato:str(ato,100),justificativa:str(justificativa,300),date:new Date(),userId:req.user._id};const delta=tipo==='anulacao'?-amount:amount;await tx(async session=>{const r=await col.updateOne({_id:new ObjectId(req.params.id),exercise:2027,atualizado:{$gte:Math.max(0,-delta)}},{$inc:{atualizado:delta,[tipo==='anulacao'?'anulado':'suplementado']:amount},$push:{alteracoes:entry}},{session});if(!r.matchedCount)throw error('Dotação inexistente ou saldo insuficiente',409);await log(req,'orcamento_'+tipo+':'+req.params.id+':'+amount,session);});res.json({ok:true});}));
+}
