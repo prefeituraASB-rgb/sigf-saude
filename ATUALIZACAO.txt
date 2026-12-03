@@ -1,3 +1,6 @@
-SIGF Saúde v0.5.0 — versão de desenvolvimento
-Substituir os arquivos do ZIP na raiz do repositório, preservando bootstrap.js e demais arquivos existentes. Não alterar variáveis do Render. Conceder permissões de despesas individualmente. Usar dois usuários distintos para solicitar e autorizar. Não registrar operações fictícias no banco real.
-Inclui fluxo integral de despesas e rateio, reserva, autorização/rejeição, empenho, liquidação integral, pagamento integral e auditoria. Não inclui parcelas, estornos, cancelamento após autorização, autoaprovação, metas setoriais ou importação de execução. Testes de integração MongoDB e homologação pendentes. Fazer backup antes de atualizar. Não utilizar oficialmente antes da homologação e revisão de segurança.
+SIGF Saúde v0.6.0 - Licitações e Aquisições
+Backup antes do deploy. Enviar todos os arquivos, incluindo procurement.js e public.
+Novas permissões: compras_visualizar, compras_cadastrar, compras_alterar.
+Novas coleções: processos_licitatorios, instrumentos_aquisicao. Sem migração destrutiva.
+Instrumento opcional na solicitação; reserva e empenho atualizam saldo em transação.
+Controle global, sem limites quantitativos, sem integração automática ata-contrato, sem alertas externos. Totais brutos podem sobrepor instrumentos. Vigência conferida na reserva pela data atual de São Paulo. Testar em banco isolado antes de uso real. Sem testes MongoDB nesta entrega.
