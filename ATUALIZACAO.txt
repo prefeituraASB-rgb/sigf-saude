@@ -1,6 +1,4 @@
-SIGF Saúde v0.6.0 - Licitações e Aquisições
-Backup antes do deploy. Enviar todos os arquivos, incluindo procurement.js e public.
-Novas permissões: compras_visualizar, compras_cadastrar, compras_alterar.
-Novas coleções: processos_licitatorios, instrumentos_aquisicao. Sem migração destrutiva.
-Instrumento opcional na solicitação; reserva e empenho atualizam saldo em transação.
-Controle global, sem limites quantitativos, sem integração automática ata-contrato, sem alertas externos. Totais brutos podem sobrepor instrumentos. Vigência conferida na reserva pela data atual de São Paulo. Testar em banco isolado antes de uso real. Sem testes MongoDB nesta entrega.
+SIGF Saúde v0.7.0 — Recursos Vinculados
+Atualize os arquivos do ZIP na raiz do GitHub, incluindo resources.js e public/app.js. Não altere variáveis do Render nem o banco. Faça backup antes do deploy. Após publicar, conceda as quatro permissões recursos_* ao usuário financeiro, salve e entre novamente.
+Cadastro exige conta exclusiva por recurso, origem compatível e vinculações previamente autorizadas. Recebimentos lançados aqui alimentam o financeiro: não repita o lançamento no Financeiro. Pagamentos existentes são apresentados por conta; novos pagamentos validam ficha, setor e vigência. A prestação é registro gerencial, não transmissão oficial. Não cadastrar dados fictícios no banco real.
+Limitações: uma conta por recurso; sem rateio entre recursos na mesma conta, sem edição de cadastro, sem exportação formal. Alertas na tela, não notificações automáticas. Testes de sintaxe realizados; integração MongoDB e homologação pendentes.
