@@ -1,3 +1,4 @@
+import {registerReports,reportPermissions} from './reports.js';
 import {registerIntelligence,initIntelligence,intelligencePermissions} from './intelligence.js';
 import {registerResources,initResources,resourcePermissions} from './resources.js';
 import {registerProcurement,initProcurement,procurementPermissions} from './procurement.js';
@@ -18,7 +19,7 @@ app.post('/api/logout',auth,async(req,res)=>{await sessions.deleteOne({_id:req.s
 app.get('/api/users',auth,full,admin,async(req,res)=>res.json((await users.find({}, {projection:{username:1,name:1,role:1,sectors:1,active:1,permissions:1,totp:1}}).limit(200).toArray()).map(({totp,...u})=>({...u,twoFactor:!!totp}))));
 app.post('/api/users',auth,full,admin,async(req,res)=>{const {username,name,password,role,sectors}=req.body;if(typeof username!=='string'||!/^[a-z0-9._-]{3,40}$/.test(username)||typeof name!=='string'||!name.trim()||name.length>120||typeof password!=='string'||password.length<14||password.length>256||(!roles.includes(role)||role==='admin')||!Array.isArray(sectors)||sectors.length>30||!sectors.every(s=>typeof s==='string'&&s.length<=80))return res.status(400).json({error:'Dados inválidos'});await users.insertOne({username,name,role,sectors,active:true,passwordHash:passwordHash(password),createdAt:new Date()});await audit(req.user,'usuario_criado:'+username);res.status(201).json({ok:true});});
 const sectors=db.collection('setores');
-const permissions=['auditoria_visualizar',...budgetPermissions,...financePermissions,...expensePermissions,...procurementPermissions,...resourcePermissions,...intelligencePermissions];
+const permissions=['auditoria_visualizar',...budgetPermissions,...financePermissions,...expensePermissions,...procurementPermissions,...resourcePermissions,...intelligencePermissions,...reportPermissions];
 const validSectors=v=>Array.isArray(v)&&v.length<=30&&v.every(x=>typeof x==='string'&&x.length<=80);
 const validPermissions=v=>Array.isArray(v)&&v.every(x=>permissions.includes(x));
 const fail=(res,error,status=400)=>res.status(status).json({error});
@@ -30,5 +31,5 @@ app.post('/api/users/:id/reset',rateLimit({windowMs:60000,limit:5}),auth,full,ad
 app.get('/api/audit',auth,full,async(req,res)=>{if(!['admin','controle'].includes(req.user.role)&&!req.user.permissions?.includes('auditoria_visualizar'))return fail(res,'Sem permissão',403);res.json(await db.collection('auditoria').aggregate([{$sort:{date:-1}},{$limit:100},{$lookup:{from:'usuarios',localField:'userId',foreignField:'_id',as:'actor'}},{$project:{action:1,date:1,username:{$arrayElemAt:['$actor.username',0]}}}]).toArray());});
 app.put('/api/preferences',auth,full,async(req,res)=>{const allowed=['exercise','profile','sectors','status'];const cards=req.body.cards;if(!Array.isArray(cards)||cards.length>4||!cards.every(c=>allowed.includes(c)))return res.status(400).json({error:'Preferências inválidas'});await users.updateOne({_id:req.user._id},{$set:{preferences:[...new Set(cards)]}});res.json({ok:true});});
 registerBudget(app,auth,full);
-registerFinance(app,auth,full);registerExpenses(app,auth,full);registerProcurement(app,auth,full);registerResources(app,auth,full);registerIntelligence(app,auth,full);
+registerFinance(app,auth,full);registerExpenses(app,auth,full);registerProcurement(app,auth,full);registerResources(app,auth,full);registerIntelligence(app,auth,full);registerReports(app,auth,full);
 app.get('/health',(req,res)=>res.json({status:'ok'}));app.use(express.static('public'));app.use((err,req,res,next)=>{console.error(err.code||err.name);res.status(err.code===11000?409:500).json({error:err.code===11000?'Registro duplicado':'Erro interno'});});app.listen(process.env.PORT||3000,'0.0.0.0');
