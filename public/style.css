@@ -19,3 +19,6 @@ body{background:#edf2f7;font-size:15px;line-height:1.5}header{padding:16px clamp
 @media(max-width:850px){#nav{max-height:none;overflow:auto}#nav button.group-start:not(:first-child){margin-top:0}#nav button.group-start:not(:first-child)::after{display:none}.dashboard-finance{padding:12px}.tile strong{font-size:clamp(15px,8cqi,21px)}}
 }
 @media print{.report-table-wrap{max-height:none;overflow:visible}.report-paper h3{border-bottom:2px solid #10283e;padding-bottom:8px}.report-table th{position:static}}
+
+/* Identidade visual TI municipal */
+.header-logo{width:48px;height:48px;object-fit:contain;border-radius:7px;background:white;flex:none}.login-logo{display:block;width:160px;height:auto;margin:0 auto 20px}.nav-brand{display:flex;justify-content:center;padding:10px 0 12px;flex:none;border-bottom:1px solid #ffffff24}.nav-brand img{width:92px;height:92px;object-fit:contain;background:white;border-radius:8px}.footer-logo{width:36px;height:36px;object-fit:contain;vertical-align:middle;margin-right:10px;border-radius:4px}.report-logo{display:block;width:76px;height:auto;margin:0 0 10px}.report-paper h3{margin-top:0}@media screen and (max-width:850px){.nav-brand{display:none}.header-logo{width:40px;height:40px}.login-logo{width:132px}}@media print{.report-logo{width:20mm;height:auto;break-after:avoid}}

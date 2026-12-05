@@ -1,4 +1,4 @@
-SIGF Saúde 1.0.2 — Experiência visual e usabilidade
-Atualize package.json, public/index.html, public/style.css e public/app.js nos mesmos caminhos do GitHub. Não exclua outros arquivos.
-Backend e banco preservados. Dashboard consulta a API orçamentária existente, respeitando autorização do servidor. Não altera dados.
-Após deploy, Ctrl+F5. Testar login, 2FA, dashboard, permissões, navegação, impressão e telas pequenas. Testes de sintaxe realizados; homologação visual e funcional pendente.
+SIGF Saúde v1.0.3 — Experiência visual e identidade TI
+Atualize package.json e os cinco arquivos de public no GitHub, mantendo os caminhos. Não exclua outros arquivos.
+Inclui todas as alterações da v1.0.2 e o logo fornecido. Backend, MongoDB e autenticação não foram alterados.
+Após deploy, Ctrl+F5. Testar login, navegação, dashboard e impressão. Sintaxe JS validada; testes no navegador pendentes.
