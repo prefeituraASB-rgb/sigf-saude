@@ -1,1 +1,1 @@
-v1.0.7: Gestão Administrativa reutiliza planejamento_financeiro. Sem nova coleção. Substituir os quatro arquivos do ZIP. Testar permissões, cadastro, calendário e encerramento. Sem testes de integração.
+v1.0.8 — substituir os cinco arquivos deste pacote. Preservar demais arquivos e configurações. Testar filtros, Excel e impressão antes da homologação.
