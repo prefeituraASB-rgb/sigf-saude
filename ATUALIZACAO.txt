@@ -1,1 +1,5 @@
-v1.0.5 — Atualização incremental. Substitua server.js, package.json, public/app.js e public/index.html. Preserve os demais arquivos, inclusive logos e módulos. Apenas admin exige 2FA; demais perfis mantêm 2FA existente até desativação voluntária com senha e código atual. Desativação invalida códigos e sessões. Ativação usa QR e confirmação. Não há migração manual. Teste em ambiente isolado antes de homologar. Reconfiguração de autenticador permanece pelo procedimento de recuperação existente; não há troca direta nesta versão.
+SIGF Saúde v1.0.6 — Dashboard e Inteligência Visual
+Substituir package.json, reports.js, public/app.js, public/index.html e public/style.css.
+Não substituir server.js, db.js, logotipos ou demais módulos. Nenhuma migração.
+Painel usa APIs existentes; mantém escopo de setores e permissões. Painel Executivo mantém perfil e permissão exclusivos, sem exigir 2FA de quem optou por não ativá-lo (middleware full continua exigindo 2FA quando cadastrado).
+Testar com admin, usuário restrito e executivo autorizado, incluindo ausência de registros, atualização, tela móvel e login 2FA. Gráficos de barras nativos com valores e dicas; não há filtros de período nem atualização automática. Não testado contra banco real.
