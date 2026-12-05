@@ -1,0 +1,9 @@
+SIGF Saúde 1.0.9 — backup local (Windows)
+Instale MongoDB Database Tools e confirme mongodump --version e node --version.
+Copie a pasta backup para uma pasta institucional local, fora do GitHub.
+Crie %USERPROFILE%\SIGF-Backup e restrinja suas permissões NTFS à conta de serviço e administradores autorizados.
+Crie dump.yml nessa pasta, com uma linha uri: "mongodb+srv://USUARIO:SENHA@HOST/..." (credencial de leitura exclusiva para sigf_saude; não use a conta de escrita). Nunca publique esse arquivo.
+No PowerShell, gere uma chave com node -e "console.log(require('crypto').randomBytes(32).toString('hex'))". Guarde a chave em cofre institucional separado, com acesso restrito. Na mesma conta Windows que executará a tarefa, execute:
+Read-Host 'Chave hexadecimal' -AsSecureString | ConvertFrom-SecureString | Set-Content "$env:USERPROFILE\SIGF-Backup\key.dpapi"
+Execute Executar-Backup.ps1 localmente. Configure o Agendador de Tarefas para executar diariamente às 20h, com a mesma conta Windows, executar assim que possível após horário perdido, sem instâncias paralelas. Ação: powershell.exe -NoProfile -File "CAMINHO\Executar-Backup.ps1". Respeite a política de execução institucional.
+O arquivo .enc contém archive gzip criptografado AES-256-GCM, com verificação de autenticação antes da publicação. Sessões são excluídas. O dump não é snapshot transacional: execute preferencialmente sem escritas. Não há exclusão automática nem retenção configurada; copie os arquivos para armazenamento institucional separado e aplique política de retenção após homologação. A restauração ainda não está implementada; não restaure no banco oficial. Não publique backups, chaves ou credenciais no GitHub. A chave TOTP original deve ser preservada separadamente para recuperação dos usuários.
