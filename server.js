@@ -1,3 +1,4 @@
+import {registerManualBackup} from './manual-backup.js';
 import {registerReports,reportPermissions} from './reports.js';
 import {registerIntelligence,initIntelligence,intelligencePermissions} from './intelligence.js';
 import {registerResources,initResources,resourcePermissions} from './resources.js';
@@ -39,4 +40,5 @@ app.get('/api/audit',auth,full,async(req,res)=>{if(!['admin','controle'].include
 app.put('/api/preferences',auth,full,async(req,res)=>{const allowed=['exercise','profile','sectors','status'];const cards=req.body.cards;if(!Array.isArray(cards)||cards.length>4||!cards.every(c=>allowed.includes(c)))return res.status(400).json({error:'Preferências inválidas'});await users.updateOne({_id:req.user._id},{$set:{preferences:[...new Set(cards)]}});res.json({ok:true});});
 registerBudget(app,auth,full);
 registerFinance(app,auth,full);registerExpenses(app,auth,full);registerProcurement(app,auth,full);registerResources(app,auth,full);registerIntelligence(app,auth,full);registerReports(app,auth,full);
+registerManualBackup(app,auth,full,verifyPassword,decrypt,authenticator);
 app.get('/health',(req,res)=>res.json({status:'ok'}));app.use(express.static('public'));app.use((err,req,res,next)=>{console.error(err.code||err.name);res.status(err.code===11000?409:500).json({error:err.code===11000?'Registro duplicado':'Erro interno'});});app.listen(process.env.PORT||3000,'0.0.0.0');
