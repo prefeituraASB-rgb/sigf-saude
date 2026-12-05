@@ -1,0 +1,4 @@
+SIGF Saúde v1.0.11 — Experiência Mobile
+Atualização incremental baseada no pacote v1.0.10. Substitua somente os arquivos incluídos, mantendo os demais arquivos do repositório.
+Relatórios: cartões expansíveis no celular (até 850px), com todos os campos, filtros e totais preservados. Tabela original mantida para desktop e impressão. Formulários e botões adaptados por CSS. Nenhuma alteração de API, banco, autenticação, backup ou PWA.
+Validação: sintaxe JavaScript verificada. Testes reais em Android/iOS, impressão PDF, exportação Excel, formulários e regressão desktop ainda necessários. A geração de PDF continua dependente da funcionalidade existente e do navegador.
