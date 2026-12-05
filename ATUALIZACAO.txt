@@ -1,4 +1,1 @@
-SIGF Saúde v1.0.3 — Experiência visual e identidade TI
-Atualize package.json e os cinco arquivos de public no GitHub, mantendo os caminhos. Não exclua outros arquivos.
-Inclui todas as alterações da v1.0.2 e o logo fornecido. Backend, MongoDB e autenticação não foram alterados.
-Após deploy, Ctrl+F5. Testar login, navegação, dashboard e impressão. Sintaxe JS validada; testes no navegador pendentes.
+Atualização v1.0.4: substitua server.js, package.json, public/app.js, public/index.html e public/style.css. Preserve demais arquivos e variáveis. Teste em ambiente isolado antes de homologar. Códigos existentes permanecem válidos até uso ou renovação. Não há migração manual.
