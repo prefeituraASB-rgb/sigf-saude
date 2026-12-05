@@ -1,5 +1,1 @@
-SIGF Saúde v1.0.6 — Dashboard e Inteligência Visual
-Substituir package.json, reports.js, public/app.js, public/index.html e public/style.css.
-Não substituir server.js, db.js, logotipos ou demais módulos. Nenhuma migração.
-Painel usa APIs existentes; mantém escopo de setores e permissões. Painel Executivo mantém perfil e permissão exclusivos, sem exigir 2FA de quem optou por não ativá-lo (middleware full continua exigindo 2FA quando cadastrado).
-Testar com admin, usuário restrito e executivo autorizado, incluindo ausência de registros, atualização, tela móvel e login 2FA. Gráficos de barras nativos com valores e dicas; não há filtros de período nem atualização automática. Não testado contra banco real.
+v1.0.7: Gestão Administrativa reutiliza planejamento_financeiro. Sem nova coleção. Substituir os quatro arquivos do ZIP. Testar permissões, cadastro, calendário e encerramento. Sem testes de integração.

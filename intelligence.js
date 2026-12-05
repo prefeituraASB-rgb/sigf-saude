@@ -10,7 +10,7 @@ export function budgetMetrics(b){const committed=(b.reservado||0)+(b.empenhado||
 export async function initIntelligence(){await plans.createIndex({exercise:1,kind:1,sector:1,reference:1},{unique:true});}
 export function registerIntelligence(app,auth,full){
  const read=(q,r,n)=>q.user.role==='admin'||q.user.permissions?.includes('inteligencia_visualizar')?n():r.status(403).json({error:'Sem permissão de inteligência financeira'});
- const write=(q,r,n)=>q.user.role!=='admin'&&q.session.verified&&q.user.permissions?.includes('inteligencia_planejar')?n():r.status(403).json({error:'Permissão individual e 2FA necessários'});
+ const write=(q,r,n)=>q.user.role!=='admin'&&q.user.permissions?.includes('inteligencia_planejar')?n():r.status(403).json({error:'Permissão individual necessária'});
  const wrap=f=>async(q,r)=>{try{await f(q,r);}catch(e){if(e.status||e.code===11000)return r.status(e.status||409).json({error:e.code===11000?'Referência já cadastrada neste setor e tipo':e.message});throw e;}};
  const scope=q=>q.user.role==='admin'?{}:{sector:{$in:q.user.sectors||[]}};
  const tx=async f=>{const s=client.startSession();try{return await s.withTransaction(()=>f(s));}finally{await s.endSession();}};
